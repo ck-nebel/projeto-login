@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuário</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cadastro-container {
+            background-color: #1f1f1f;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+            width: 350px;
+        }
+        
+        .cadastro-container input {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        .cadastro-container button {
+            width: 100%;
+            padding: 10px;
+            background-color: #03dac6;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .cadastro-container button:hover {
+            background-color: #00bfa5;
+        }
+        
+        .link-login {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .link-login a {
+            color: #03dac6;
+            text-decoration: none;
+        }
+        
+        .link-login a:hover {
+            color: #00bfa5;
+        }
+        
+        #mensagemCadastro {
+            margin-top: 10px;
+            color: #ff5252;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="cadastro-container">
+        <h1>Cadastro</h1>
+        <form id="cadastroForm">
+            <input type="text" id="nomeCompleto" placeholder="Nome Completo">
+            <input type="email" id="email" placeholder="E-mail">
+            <input type="text" id="usuarioCadastro" placeholder="Usuário">
+            <input type="password" id="senhaCadastro" placeholder="Senha">
+            <input type="password" id="confirmarSenha" placeholder="Confirmar Senha">
+            <button type="submit">Cadastrar</button>
+            <p id="mensagemCadastro"></p>
+        </form>
+        <div class="link-login">
+            <p>Já tem uma conta? <a href="index.html">Faça login</a></p>
+        </div>
+    </div>
+    
+    <script>
+        const formCadastro = document.getElementById("cadastroForm");
+        const mensagemCadastro = document.getElementById("mensagemCadastro");
+        
+        formCadastro.addEventListener("submit", (e) => {
+            e.preventDefault();
+            
+            const nomeCompleto = document.getElementById("nomeCompleto").value;
+            const email = document.getElementById("email").value;
+            const usuarioCadastro = document.getElementById("usuarioCadastro").value;
+            const senhaCadastro = document.getElementById("senhaCadastro").value;
+            const confirmarSenha = document.getElementById("confirmarSenha").value;
+            
+            if (nomeCompleto === "" || email === "" || usuarioCadastro === "" || senhaCadastro === "" || confirmarSenha === "") {
+                mensagemCadastro.style.color = "#ff5252";
+                mensagemCadastro.textContent = "Preencha todos os campos!";
+            } else if (senhaCadastro !== confirmarSenha) {
+                mensagemCadastro.style.color = "#ff5252";
+                mensagemCadastro.textContent = "As senhas não coincidem!";
+            } else {
+                mensagemCadastro.style.color = "#03dac6";
+                mensagemCadastro.textContent = "Cadastro realizado com sucesso!";
+                setTimeout(() => {
+                    window.location.href = "index.html";
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+</html>
